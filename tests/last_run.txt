@@ -1,0 +1,36 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.4, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\priya\AppData\Local\Python\pythoncore-3.14-64\python.exe
+rootdir: C:\Users\priya\Downloads\py_job_scheduler
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.14.0
+collecting ... collected 26 items
+
+tests/test_dag.py::test_three_node_cycle_is_reported_with_its_path PASSED [  3%]
+tests/test_dag.py::test_self_dependency_is_a_cycle PASSED                [  7%]
+tests/test_dag.py::test_cycle_inside_a_larger_graph PASSED               [ 11%]
+tests/test_dag.py::test_missing_dependency_is_rejected PASSED            [ 15%]
+tests/test_dag.py::test_topological_order_puts_dependencies_first PASSED [ 19%]
+tests/test_dag.py::test_deep_chain_does_not_hit_recursion_limit PASSED   [ 23%]
+tests/test_dag.py::test_scheduler_rejects_cycle_before_starting_workers PASSED [ 26%]
+tests/test_ordering.py::test_every_job_starts_after_its_dependencies_finish PASSED [ 30%]
+tests/test_ordering.py::test_priority_decides_order_among_ready_jobs PASSED [ 34%]
+tests/test_ordering.py::test_empty_scheduler_returns_empty_report PASSED [ 38%]
+tests/test_ordering.py::test_statuses_are_terminal_after_run PASSED      [ 42%]
+tests/test_profiling.py::test_cpu_and_wall_time_are_measured PASSED      [ 46%]
+tests/test_profiling.py::test_peak_memory_is_measured PASSED             [ 50%]
+tests/test_profiling.py::test_cprofile_is_kept_for_the_slowest_job PASSED [ 53%]
+tests/test_profiling.py::test_lambda_is_rejected_when_added PASSED       [ 57%]
+tests/test_profiling.py::test_unpicklable_result_becomes_a_job_error PASSED [ 61%]
+tests/test_profiling.py::test_background_run_and_status_html PASSED      [ 65%]
+tests/test_retries.py::test_flaky_job_succeeds_within_its_retry_budget PASSED [ 69%]
+tests/test_retries.py::test_backoff_doubles_between_attempts PASSED      [ 73%]
+tests/test_retries.py::test_backoff_is_capped_and_jitter_stays_in_range PASSED [ 76%]
+tests/test_retries.py::test_retries_are_bounded_and_downstream_is_skipped PASSED [ 80%]
+tests/test_retries.py::test_worker_crash_is_retried_on_a_fresh_process PASSED [ 84%]
+tests/test_retries.py::test_negative_retries_rejected PASSED             [ 88%]
+tests/test_timeouts.py::test_hung_job_is_killed_and_siblings_finish PASSED [ 92%]
+tests/test_timeouts.py::test_timeout_counts_as_a_failed_attempt_and_is_retried PASSED [ 96%]
+tests/test_timeouts.py::test_timeout_clock_excludes_worker_startup PASSED [100%]
+
+============================= 26 passed in 12.32s =============================

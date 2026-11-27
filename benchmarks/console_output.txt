@@ -1,0 +1,31 @@
+workload: count primes below 3,000,000 in 48 chunks, 61 jobs
+machine: AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD, 6 physical / 12 logical cores
+power: on battery 43%; CPU busy before start: 55.7%
+
+repeat 1/7: 7.93, 7.84, 9.43, 2.96, 3.15, 2.62, 3.39, 2.75
+repeat 2/7: 7.68, 7.78, 7.76, 2.49, 2.45, 2.39, 3.16, 2.78
+repeat 3/7: 8.24, 7.29, 7.53, 2.42, 2.21, 2.45, 3.08, 2.65
+repeat 4/7: 7.40, 7.39, 7.53, 2.33, 2.20, 2.26, 3.04, 2.48
+repeat 5/7: 7.15, 7.19, 7.52, 2.23, 2.35, 2.22, 2.92, 2.30
+repeat 6/7: 7.31, 7.25, 8.62, 2.82, 2.59, 2.64, 3.41, 2.80
+repeat 7/7: 9.22, 9.12, 8.54, 2.56, 2.81, 2.88, 3.38, 3.14
+
+Workload: count primes below 3,000,000 by trial division, split into 48 chunk jobs,
+then 12 partial-sum jobs and 1 total job (61 jobs).
+Answer 216,816 matches an independent sieve count.
+Machine: 6 physical / 12 logical cores, Python 3.14.4, Windows 11, on battery 43%, CPU 55.7% busy before the run.
+Repeats: 7, run round-robin. Speedup = 'sequential loop, this process' time / configuration time.
+
+| configuration                                | median s |  best s | worst s | x median |  x best |
+|----------------------------------------------|----------|---------|---------|----------|---------|
+| sequential loop, this process                |     7.68 |    7.15 |    9.22 |    1.00x |   1.00x |
+| sequential loop, fresh child process         |     7.39 |    7.19 |    9.12 |    1.04x |   0.99x |
+| scheduler, 1 worker                          |     7.76 |    7.52 |    9.43 |    0.99x |   0.95x |
+| scheduler, 6 workers, FIFO                   |     2.49 |    2.23 |    2.96 |    3.08x |   3.20x |
+| scheduler, 12 workers, FIFO                  |     2.45 |    2.20 |    3.15 |    3.14x |   3.25x |
+| scheduler, 12 workers, biggest chunk first   |     2.45 |    2.22 |    2.88 |    3.13x |   3.22x |
+| scheduler, 12 workers, FIFO + tracemalloc    |     3.16 |    2.92 |    3.41 |    2.43x |   2.45x |
+| scheduler, 12 workers, FIFO + cProfile       |     2.75 |    2.30 |    3.14 |    2.79x |   3.10x |
+
+Scheduler overhead with 1 worker (run time minus summed job wall times; includes starting the worker process): median 0.356s, range 0.327-0.365s per run of 61 jobs.
+Slowest job in the last cProfile run: primes_36 (0.66s wall, 0.44s CPU). Profile saved to slowest.prof.

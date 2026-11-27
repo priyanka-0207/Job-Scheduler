@@ -1,0 +1,6 @@
+# The scheduler itself uses only the standard library.
+pytest>=8
+# Optional: the live notebook view and the physical-core count in the benchmark.
+ipython>=8
+notebook>=7
+psutil>=5

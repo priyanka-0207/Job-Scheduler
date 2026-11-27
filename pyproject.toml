@@ -1,0 +1,14 @@
+[project]
+name = "jobsched"
+version = "0.1.0"
+description = "A small DAG job scheduler on worker processes, with per-job profiling"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+notebook = ["ipython>=8", "notebook>=7"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "tests"]
+testpaths = ["tests"]
